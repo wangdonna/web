@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mortgage Calculator</title>
+    <meta
+      name="description"
+      content="Calculate a monthly mortgage payment from principal, loan length, and interest rate."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel" aria-label="Mortgage calculator introduction">
+        <img src="assets/mortgage-home.png" alt="A bright home with planning documents and a calculator">
+        <div class="hero-copy">
+          <p class="eyebrow">Mortgage Calculator</p>
+          <h1>Estimate your monthly payment.</h1>
+          <p>
+            Enter the principal, loan length, and annual interest rate to see the monthly payment and total repayment picture.
+          </p>
+        </div>
+      </section>
+
+      <section class="calculator" aria-label="Mortgage payment calculator">
+        <form class="calculator-form" data-mortgage-form>
+          <label>
+            Principal
+            <span class="input-wrap">
+              <span>$</span>
+              <input
+                name="principal"
+                type="number"
+                min="1"
+                step="1000"
+                value="350000"
+                inputmode="decimal"
+                required
+              >
+            </span>
+          </label>
+
+          <label>
+            Loan length
+            <span class="input-wrap">
+              <input
+                name="years"
+                type="number"
+                min="1"
+                max="50"
+                step="1"
+                value="30"
+                inputmode="decimal"
+                required
+              >
+              <span>years</span>
+            </span>
+          </label>
+
+          <label>
+            Interest rate
+            <span class="input-wrap">
+              <input
+                name="rate"
+                type="number"
+                min="0"
+                max="30"
+                step="0.01"
+                value="6.5"
+                inputmode="decimal"
+                required
+              >
+              <span>%</span>
+            </span>
+          </label>
+
+          <button type="submit">Calculate</button>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <div class="result-main">
+            <span>Monthly payment</span>
+            <strong data-monthly-payment>$0</strong>
+          </div>
+          <div class="result-grid">
+            <div>
+              <span>Total interest</span>
+              <strong data-total-interest>$0</strong>
+            </div>
+            <div>
+              <span>Total paid</span>
+              <strong data-total-paid>$0</strong>
+            </div>
+            <div>
+              <span>Payments</span>
+              <strong data-payment-count>0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
